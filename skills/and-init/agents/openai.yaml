@@ -1,4 +1,4 @@
 interface:
   display_name: "and-init · 新项目初始化"
-  short_description: "从产品想法或脚手架规划开发流程、初始知识和首个可验收的业务任务"
+  short_description: "从产品想法或脚手架规划首个可验收任务、开发流程和升级基线"
   default_prompt: "使用 $and-init 从我的产品想法和已有资料出发，集中确认关键选择，给出新项目初始化方案，暂不实施。"

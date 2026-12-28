@@ -7,7 +7,7 @@ from shutil import copytree
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = {"and-init": "initialization.md", "and-upgrade": "upgrade.md"}
 COMMON = {"SKILL.md", "LICENSE.txt", "agents/openai.yaml",
-          "references/interview.md", "references/methodology.md"}
+          "references/interview.md", "references/methodology.md", "references/changes.md"}
 REPOSITORY = "https://github.com/xl9211/and-skills"
 
 
@@ -29,6 +29,27 @@ def check_links(file, root):
                   f"Missing anchor in {file}: {target}")
 
 
+def check_changes(package, version):
+    refs = package / "references"
+    source = (refs / "methodology.md").read_bytes()
+    guide = (refs / "changes.md").read_bytes()
+    start, end = b'<a id="upgrade"></a>', b'<a id="roles"></a>'
+    check(guide.startswith(start) and guide.rstrip() + b"\n\n" + end in source,
+          f"Upgrade guide out of sync: {package.name}")
+    table = guide.decode().partition('<a id="changes"></a>')[2]
+    rows = [line.strip("|").split("|") for line in table.splitlines() if line.startswith("|")]
+    check(len(rows) >= 3, "Missing version change list")
+    previous = "3.0.0"
+    for row in rows[2:]:
+        check(len(row) == 4 and all(cell.strip() for cell in row), f"Incomplete change: {row}")
+        before, after = (cell.strip() for cell in row[:2])
+        check(before == previous and re.fullmatch(r"\d+\.\d+\.\d+", after)
+              and tuple(map(int, before.split("."))) < tuple(map(int, after.split("."))),
+              f"Broken version chain: {before} -> {after}")
+        previous = after
+    check(previous == version, f"Change list ends at {previous}, expected {version}")
+
+
 def check_package(name, guide, version, readme):
     source = ROOT / "skills" / name
     check(not source.is_symlink() and not any(f.is_symlink() for f in source.rglob("*")),
@@ -38,6 +59,7 @@ def check_package(name, guide, version, readme):
         files = {f.relative_to(package).as_posix() for f in package.rglob("*") if f.is_file()}
         expected = COMMON | {"references/" + guide}
         check(files == expected, f"{name} package differences: {files ^ expected}")
+        check_changes(package, version)
         for dest, original in (("LICENSE.txt", "LICENSE"),
                                ("references/methodology.md", "methodology/methodology.md")):
             check((package / dest).read_bytes() == (ROOT / original).read_bytes(),
