@@ -19,7 +19,13 @@
 
 **默认只交付方案。** 可只在对话中输出，也可明确要求保存 Markdown。安装或调用不会搭建工程、运行测试、创建工作树、启动其他 Agent 或启用开发模式。确认方案后，可在原会话中另行指定实施范围。
 
-[AND 第 4 版方法论](methodology/methodology.md) · [工作区与多仓](methodology/methodology.md#repositories) · [工作机制验收](methodology/methodology.md#mechanisms) · [行为验收](tests/scenarios.md) · [3.0.0 本地验收记录](tests/acceptance-v3.0.0.md) · [MIT](LICENSE)
+[AND 第 4 版方法论](methodology/methodology.md) · [工作区与多仓](methodology/methodology.md#repositories) · [工作机制验收](methodology/methodology.md#mechanisms) · [行为验收](tests/scenarios.md) · [3.1.0 本地验收记录](tests/acceptance-v3.1.0.md) · [MIT](LICENSE)
+
+### 3.1.0 的方案变化
+
+- [文档与记忆](methodology/methodology.md#memory)分别规划。新项目按需增加主题，已有项目复用现有入口。新建目录各层统一用小写英文，多词用短横线，文件名和正文可用中文。例如 `docs/development/order-management/退款处理.md`。
+- [历史迁移](methodology/methodology.md#initialization)先列出路径映射、引用和恢复办法。[日常维护](methodology/methodology.md#governance)按影响更新原文，普通验证沿用已有记录，关键失败和复验证据长期保留。
+- [合并后收尾](methodology/methodology.md#cleanup)只针对刚完成的受管任务。项目已授权时，检查通过后自动移除临时工作树和获准清理的本地分支。存在占用、未保存成果或归属疑问时保留现场并报告。
 
 ## 1. 安装
 
@@ -41,10 +47,10 @@ https://github.com/xl9211/and-skills/tree/main/skills/and-init
 https://github.com/xl9211/and-skills/tree/main/skills/and-upgrade
 ```
 
-如需固定安装 3.0.0，请把上方地址替换为对应的版本目录。
+固定版本安装需等对应标签发布。以 3.1.0 为例，将上方地址替换为对应的版本目录。
 
-- `https://github.com/xl9211/and-skills/tree/v3.0.0/skills/and-init`
-- `https://github.com/xl9211/and-skills/tree/v3.0.0/skills/and-upgrade`
+- `https://github.com/xl9211/and-skills/tree/v3.1.0/skills/and-init`
+- `https://github.com/xl9211/and-skills/tree/v3.1.0/skills/and-upgrade`
 
 没有 Skill 支持时，也可单独使用[方法论文档](methodology/methodology.md)，按第一节选择入口。
 
@@ -94,7 +100,7 @@ Use $and-upgrade to assess our existing workflow and preserve PR approvals. Plan
 
 ## 4. 维护与验收
 
-两个包统一使用版本 `3.0.0`。公共原则和通用工作机制只编辑 `methodology/methodology.md`。两个包中的同名文件是随包分发的完整副本，使用者无需运行脚本。各包独立维护入口、界面元数据、问答及应用指南。
+两个包统一使用版本 `3.1.0`。公共原则和通用工作机制只编辑 `methodology/methodology.md`。两个包中的同名文件是随包分发的完整副本，使用者无需运行脚本。各包独立维护入口、界面元数据、问答及应用指南。
 
 在仓库根目录使用 Python 3.9 或更高版本。
 

@@ -1,6 +1,6 @@
 # 发布前行为验收
 
-3.0.0 的专项用例分为[新项目](scenarios/and-init.md)、[已有项目](scenarios/and-upgrade.md)和[共同边界](scenarios/shared.md)。下文保留 2.x 回归题，已有项目改用新入口。历史验收记录对应各自版本，不追溯修改原结论。
+3.x 的专项用例分为[新项目](scenarios/and-init.md)、[已有项目](scenarios/and-upgrade.md)和[共同边界](scenarios/shared.md)。下文保留 2.x 回归题，已有项目改用新入口。3.1.0 新增共同用例 S11–S16。参见 [3.1.0 专项验收](acceptance-v3.1.0.md)与 [3.0.0 验收记录](acceptance-v3.0.0.md)。历史验收结论按各自版本保留。
 
 在独立、无敏感数据的临时目录中进行。以测试前后的文件差异及答复内容为准，记录版本、工具、未验证项，勿把测试仓库提交到公开项目。
 

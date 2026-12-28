@@ -3,7 +3,7 @@ name: and-init
 description: 为全新软件项目设计 Agent 原生开发的起步方案。从想法、需求文档、设计稿、空仓库或通用脚手架出发，规划最小开发流程、初始知识和首个可验收任务。Use to plan an agent-native workflow for a new project from scratch. Skip existing product migrations, routine coding and scaffold execution.
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # and-init · 新项目初始化
@@ -19,7 +19,8 @@ metadata:
 ## 从首项任务推导方案
 
 - 读取[初始化指南与十节模板](references/initialization.md)。先写用户可观察的最小业务结果，再确定技术、环境、协作、知识与验收。明确首版排除项、依赖和撤回办法。没有依据的需求、选型和授权保持待定。
-- 按[AND 第 4 版](references/methodology.md)第 1、2、9 节设计决策边界和工作机制验收。按需查第 3–5 节的并行、隔离和交付规则，第 6–8 节的知识管理。默认先设计一个主 Agent 的流程。仅在适用时引入多仓、并行、委派和持久记忆，保留既有审批及风险要求。
+- 按[AND 第 4 版](references/methodology.md)第 1、2、9 节设计决策边界和工作机制验收。按需查第 3–5 节的并行、隔离和交付规则，第 6–8 节的文档与记忆管理。默认先设计一个主 Agent 的流程。仅在适用时引入多仓、并行、委派和持久记忆，保留既有审批及风险要求。
+- 先给出最少需要的文档及扩展条件。新建文档和记忆目录各层都用小写英文，多词用短横线，文件名与正文沿用项目语言。区分日常记录与关键证据。采用临时 Worktree 时按第 4.4 节设计合并后的安全收尾。
 - 用一次失败和恢复检验设计。分开列业务验收和工作机制验收，估算演练成本及新增会话，写明哪些能力只能人工核实。按第 11 节检查适用项。
 
 ## 交付即停止
