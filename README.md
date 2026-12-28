@@ -19,9 +19,17 @@
 
 **默认只交付方案。** 可只在对话中输出，也可明确要求保存 Markdown。安装或调用不会搭建工程、运行测试、创建工作树、启动其他 Agent 或启用开发模式。确认方案后，可在原会话中另行指定实施范围。
 
-[AND 第 4 版方法论](methodology/methodology.md) · [工作区与多仓](methodology/methodology.md#repositories) · [工作机制验收](methodology/methodology.md#mechanisms) · [行为验收](tests/scenarios.md) · [3.2.0 本地验收记录](tests/acceptance-v3.2.0.md) · [MIT](LICENSE)
+[AND 第 4 版方法论](methodology/methodology.md) · [工作区与多仓](methodology/methodology.md#repositories) · [工作机制验收](methodology/methodology.md#mechanisms) · [行为验收](tests/scenarios.md) · [3.3.0 本地验收记录](tests/acceptance-v3.3.0.md) · [MIT](LICENSE)
 
-### 3.2.0 如何选择执行模式
+### 3.3.0 如何精简复杂功能开发
+
+初始化或升级时，根据使用场景确定[项目阶段](methodology/methodology.md#maturity)，从探索验证（P1）、内部开发（P2）到正式运营（P3）。每项工程任务再按最高实际风险选择[开发等级](methodology/methodology.md#levels)。局部调整用 L1，独立功能用 L2，跨模块变更用 L3，关键风险用 L4。内部原型修改真实账户权限也按 L4 处理。
+
+- **一份任务摘要贯穿五个阶段。** 开发准备、实现与自测、独立 QA 与修复、整合与合并、交付与收尾共享已确认方案、版本和证据位置。批量执行确定性检查，按需展开异常。
+- **独立判断，按项复验。** QA 先从需求确定判据，再核验可信记录。修复后重跑原失败、成功对照和受影响项。其他项按[证据复用条件](methodology/methodology.md#retest)核对。影响不明则完整回归，旧审批不自动继承。
+- **统计整个任务。** [Token 软预算](methodology/methodology.md#cost)覆盖主会话、派工、复核与重试。超出时排查重复工作，保留强制测试、授权与审批。见[双模块开发和 QA 对照](tests/acceptance-v3.3.0.md)。
+
+### 如何选择执行模式
 
 项目采用方案后，主 Agent 在接收需求时按**当前要交付的结果**选模式。首次和切换时用一句话说明理由。写入前核对权限、版本、位置和冲突。团队可采用默认的智能选择策略，也可要求严格隔离或自定义直写范围。
 
@@ -33,7 +41,7 @@
 
 受保护索引、执行规则和混合变更遵守项目隔离与评审要求。目录迁移冲突时整项等待。升级 Skill 不会自动改变已有项目的入口、脚本或审批策略。
 
-默认先交付简版或差异，完整方案保留十节模板。实施时可裁剪[项目日常入口](methodology/methodology.md#daily)，日常只补读相关内容，按实际影响验证。机制变化才针对性演练，项目强制检查与独立审批始终保留。详见[同题用量对照与限制](tests/acceptance-v3.2.0.md)。
+默认先交付简版或差异，完整方案保留十节模板。实施时可裁剪[项目日常入口](methodology/methodology.md#daily)，日常只补读相关内容，按实际影响验证。机制变化才针对性演练，项目强制检查与独立审批始终保留。简版方案生成的历史数据见[3.2.0 同题用量对照与限制](tests/acceptance-v3.2.0.md)。
 
 ### 文档治理与安全收尾
 
@@ -61,10 +69,10 @@ https://github.com/xl9211/and-skills/tree/main/skills/and-init
 https://github.com/xl9211/and-skills/tree/main/skills/and-upgrade
 ```
 
-固定版本安装需等对应标签发布。以 3.2.0 为例，将上方地址替换为对应的版本目录。
+固定版本安装需等对应标签发布。以 3.3.0 为例，将上方地址替换为对应的版本目录。
 
-- `https://github.com/xl9211/and-skills/tree/v3.2.0/skills/and-init`
-- `https://github.com/xl9211/and-skills/tree/v3.2.0/skills/and-upgrade`
+- `https://github.com/xl9211/and-skills/tree/v3.3.0/skills/and-init`
+- `https://github.com/xl9211/and-skills/tree/v3.3.0/skills/and-upgrade`
 
 没有 Skill 支持时，也可单独使用[方法论文档](methodology/methodology.md)，按第一节选择入口。
 
@@ -114,7 +122,7 @@ Use $and-upgrade to assess our existing workflow and preserve PR approvals. Plan
 
 ## 4. 维护与验收
 
-两个包统一使用版本 `3.2.0`。公共原则和通用工作机制只编辑 `methodology/methodology.md`。两个包中的同名文件是随包分发的完整副本，使用者无需运行脚本。各包独立维护入口、界面元数据、问答及应用指南。
+两个包统一使用版本 `3.3.0`。公共原则和通用工作机制只编辑 `methodology/methodology.md`。两个包中的同名文件是随包分发的完整副本，使用者无需运行脚本。各包独立维护入口、界面元数据、问答及应用指南。
 
 在仓库根目录使用 Python 3.9 或更高版本。
 
