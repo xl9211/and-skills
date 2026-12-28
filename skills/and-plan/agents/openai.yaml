@@ -1,4 +1,0 @@
-interface:
-  display_name: "and-plan · Agent 原生开发实施方案"
-  short_description: "为单仓与多仓项目规划人和 Agent 的分工、协作流程与工作机制验收"
-  default_prompt: "使用 $and-plan 识别当前项目的仓库边界，集中询问关键选择，制定包含工作机制验收的 Agent 原生开发实施方案，暂不实施。"

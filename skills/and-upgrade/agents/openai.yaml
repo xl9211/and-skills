@@ -1,0 +1,4 @@
+interface:
+  display_name: "and-upgrade · 已有项目开发模式升级"
+  short_description: "评估现有工程和协作机制，规划增量升级、知识迁移、验收与回退"
+  default_prompt: "使用 $and-upgrade 评估当前项目，保留有效流程，集中确认关键选择，给出开发模式升级方案，暂不实施。"

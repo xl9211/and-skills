@@ -1,93 +1,110 @@
 # AND Skills
 
-**Agent-Native Development (AND) · Agent 原生开发方法论**
+**Agent-Native Development · Agent 原生开发方法论**
 
 *Build software the agent-native way.*
 
-AND Skills 是一套基于 AND 的开源 Skills 工具集。人确定目标、业务取舍和授权范围，Agent 在这个范围内负责从理解需求到验证交付的工作。单个 Agent 就可以按这套方法开发。任务需要独立复核或并行调查时，再引入其他协作者。
+从第一个想法，到持续演进的软件系统，让 Agent 成为开发的主要执行者。人决定目标、业务取舍和授权范围，Agent 在授权范围内负责实现、验证与交付。
 
-当前提供 **[`and-plan`](skills/and-plan/SKILL.md)**。它读取目标项目的约定和代码，集中询问需要你决定的问题，生成一份可评审的 **Agent 原生开发实施方案**。它只交付方案，支持仅在对话中输出。安装和调用均不会启用开发流程、启动子 Agent、创建分支或部署服务。
+## 选择适合你的 Skill
 
-[完整方法论](skills/and-plan/references/methodology.md) · [仓库边界](skills/and-plan/references/methodology.md#repositories) · [工作机制验收](skills/and-plan/references/methodology.md#mechanisms) · [个性化问答](skills/and-plan/references/interview.md) · [验收场景](tests/scenarios.md) · [MIT](LICENSE)
+| | 新项目 | 已有项目 |
+|---|---|---|
+| 调用 | [`$and-init`](skills/and-init/SKILL.md) | [`$and-upgrade`](skills/and-upgrade/SKILL.md) |
+| 起点 | 想法、需求、设计稿、空仓或脚手架 | 有需要保留的业务成果、开发流程，或已采用 AND |
+| 解决的问题 | 从第一天怎样开发，第一项任务怎样验收 | 哪些做法有效，哪里需要调整，如何安全切换 |
+| 交付 | [初始化方案与首项任务](skills/and-init/references/initialization.md) | [能力差距、迁移与回退方案](skills/and-upgrade/references/upgrade.md) |
 
-## 1. 安装 and-plan
+判断时先问“这次要保留并继续演进哪些已有成果？”已有产品增加模块通常用升级入口。旁边新建的独立产品可用初始化入口。实验代码去留不明时先确认。
 
-在 Codex 中复制下面两行。
+**默认只交付方案。** 可只在对话中输出，也可明确要求保存 Markdown。安装或调用不会搭建工程、运行测试、创建工作树、启动其他 Agent 或启用开发模式。确认方案后，可在原会话中另行指定实施范围。
+
+[AND 第 4 版方法论](methodology/methodology.md) · [工作区与多仓](methodology/methodology.md#repositories) · [工作机制验收](methodology/methodology.md#mechanisms) · [行为验收](tests/scenarios.md) · [3.0.0 本地验收记录](tests/acceptance-v3.0.0.md) · [MIT](LICENSE)
+
+## 1. 安装
+
+两个包可分别安装，也可同时使用。本地安装时请将所需的完整目录 `skills/and-init/` 或 `skills/and-upgrade/` 交给工具的技能加载器，保留各自的 `references/`。安装路径、符号链接支持和重新加载方式依工具而定。
+
+从 GitHub 主分支安装时，按需求选择一组复制到 Codex。
+
+**新项目**
 
 ```text
 请用 $skill-installer 安装这个 Skill，并告诉我安装结果。
-https://github.com/xl9211/and-skills/tree/main/skills/and-plan
+https://github.com/xl9211/and-skills/tree/main/skills/and-init
 ```
 
-[安装目录链接](https://github.com/xl9211/and-skills/tree/main/skills/and-plan)指向包含 `SKILL.md` 的文件夹。需要可复现版本时，把网址中的 `main` 换为已发布的版本标签。安装指定版本 2.3.0 时使用 `https://github.com/xl9211/and-skills/tree/v2.3.0/skills/and-plan`。
-
-其他工具如只支持本地安装，请获取仓库并将整个 `skills/and-plan/` 目录交给其技能加载器，保留 `references/`。实际安装方式和重新加载步骤依工具而定。无 Skill 支持时，可直接下载[方法论文档](skills/and-plan/references/methodology.md)，附给能读取项目的助手。
-
-## 2. 在目标项目调用
-
-**先问再写**
+**已有项目**
 
 ```text
-使用 $and-plan 为当前项目制定 Agent 原生开发实施方案。
-先查看项目，再一次问完需要我决定的问题。确认后输出实施方案，暂不实施。
+请用 $skill-installer 安装这个 Skill，并告诉我安装结果。
+https://github.com/xl9211/and-skills/tree/main/skills/and-upgrade
 ```
 
-**按现有约束直接出稿**
+如需固定安装 3.0.0，请把上方地址替换为对应的版本目录。
+
+- `https://github.com/xl9211/and-skills/tree/v3.0.0/skills/and-init`
+- `https://github.com/xl9211/and-skills/tree/v3.0.0/skills/and-upgrade`
+
+没有 Skill 支持时，也可单独使用[方法论文档](methodology/methodology.md)，按第一节选择入口。
+
+## 2. 在目标项目使用
+
+### 从一个想法开始
 
 ```text
-使用 $and-plan 按推荐值直接出稿。
-我们在多台机器工作，所有代码都走 PR，不允许保存长期记忆。
-请在对话中给出完整方案，不写文件。
+使用 $and-init 为我规划一个个人记账 App。我一个人开发，希望能离线使用。
+先集中问我影响首版的关键问题，等我回答后再输出完整方案，暂不实施。
 ```
 
-**多仓工作区**
+方案围绕首个可观察结果安排技术、目录、测试和权限。小项目可从一个人、一个 Agent 和一份入口开始。出现并行写入、跨仓依赖或高风险操作时，再评估需要增加的机制。[查看初始化问答](skills/and-init/references/interview.md)。
+
+### 把已有项目升级为 Agent 原生开发模式
 
 ```text
-使用 $and-plan 为这个工作区制定方案。接口和客户端分别合并，我们也会从子仓和独立 Worktree 开始开发。
-请说明怎样联合验收、处理部分合并失败，以及如何确认新会话会自行遵循项目规则。只出方案。
+使用 $and-upgrade 评估当前工作区。接口和客户端分别提 PR，保留人工审批。
+我们跨机器工作，禁止保存长期记忆。按推荐值在对话里直接出稿，不写文件。
 ```
 
-**English**
+方案核对已有规则、代码、工作树、知识与验收记录。按实际依赖安排统一准入、隔离、联合验收和部分合并失败后的恢复。[查看升级问答](skills/and-upgrade/references/interview.md)。
+
+### 已在使用 AND
 
 ```text
-Use $and-plan to inspect this repository and propose an Agent-Native Development rollout plan in English.
-Ask one focused round of questions first. Keep existing review requirements. Do not implement.
+使用 $and-upgrade 对照安装包中的方法论和项目实际规则。
+保留已验证的做法，列出缺口、最小改动、回退及复验范围。只出方案。
 ```
 
-## 3. 会得到什么
+例如，桌面端和手机端都需要测试，两条桌面端成功记录仍然缺少手机端证据。若审批只覆盖接口改动，也要核实客户端的应审范围。方案单列验证结果、剩余风险接受和启用决定。
 
-| 要做的决定 | 方案中的具体内容 |
-|---|---|
-| 谁来决定和执行 | 人保留哪些决定、主 Agent 能独立完成什么、何时暂停并交还决策权 |
-| 中断后谁能接手 | 如何核实任务归属、移交写入权，以及原会话失联时如何保护已有成果 |
-| 谁来复核 | 选择独立 QA 或人工评审，逐项核对应审变更、审批人和批准范围 |
-| 什么可以并行 | 区分私有输出、共享读写和业务依赖，遇到冲突时暂停、重查和恢复 |
-| 知识如何延续 | 通过单问、合问及异常输入验证关键规则和例外。按项目要求选择分层记忆或无持久化方案 |
-| 如何管理多个 Git 仓库 | 仓库与入口清单、跨仓任务范围、分仓隔离、联合验证的版本组合、部分合并失败后的恢复 |
-| 新工作区如何使用 | 入口缺失时谁在写入前检查，如何确认编辑器、命令和构建输出的实际位置 |
-| 如何验证工作机制 | 估算演练批次、会话数和成本，区分首答、续问、组件和人工证据，分别记录验收结论、风险接受和启用决定 |
-| 怎样安全交付 | 从完整差异推导必测范围，核对实际执行的用例和对象、证据及审批，明确合并与发布权限、失败退出办法 |
+### English
 
-例如，个人项目只用一个 Agent 时，方案可以约定由人确认订单状态的业务含义，Agent 更新接口、调用方和回归测试，独立维护者审核后合并。下一次会话从已确认的规则与测试恢复上下文。
+```text
+Use $and-init to plan a new offline reading tracker. Ask one focused round of questions first.
+Use $and-upgrade to assess our existing workflow and preserve PR approvals. Plan only.
+```
 
-若开启多个会话，一项任务要改订单状态含义，另一项要显示这个新状态。即使它们修改不同文件，后者仍然需要等待。独立的帮助页排版可以继续。前置任务合并后，后者先检查已有成果，可能只需补测试。
+## 3. 从旧版迁移
 
-假设发货改动要求桌面端和手机端都通过检查。报告里的两条成功记录如果都是桌面端，手机端仍待验证。即便两端都通过了测试，若审批仅覆盖接口变更，仍需补齐项目要求的客户端审批。
+3.0.0 将 `and-plan` 更名为 `and-upgrade`，新增 `and-init`。升级开发模式与更新本机 Skill 包是两个独立操作。
 
-完整方案分十部分。最后一部分说明如何验证规则真正生效，区分指令引导、程序检查、强制阻断与人工复核。实际演练留到实施获准后执行。
+1. 找到旧安装，核对是本地副本还是链接。先保存本地定制与旧版来源。若链接直接指向当前克隆的 `skills/and-plan`，切换到 3.0.0 前先备份链接目标的内容和定制。
+2. 安装所需新包，核实各自的名称、版本和默认提示。更新调用示例、脚本及本地链接，重新加载后试用。核对新包可用后停用旧入口，避免重复匹配。不要覆盖未知安装或删除链接指向的项目。
+3. 已有方案、项目业务代码与在用规则保持原样。如需退回，恢复旧安装或使用 [v2.3.0 固定目录](https://github.com/xl9211/and-skills/tree/v2.3.0/skills/and-plan)。旧的 `main/skills/and-plan` 路径在更名后失效。更早的安装可先查阅 [2.3.0 迁移说明](https://github.com/xl9211/and-skills/blob/v2.3.0/README.md)。
 
-Skill 会优先复用仓库约定。遇到新项目、无 Git、无法委派或不能访问历史记录时，会说明信息缺口并给出替代做法。
+## 4. 维护与验收
 
-## 4. 维护和升级
+两个包统一使用版本 `3.0.0`。公共原则和通用工作机制只编辑 `methodology/methodology.md`。两个包中的同名文件是随包分发的完整副本，使用者无需运行脚本。各包独立维护入口、界面元数据、问答及应用指南。
 
-从 [v1.0.0](https://github.com/xl9211/and-skills/tree/v1.0.0) 迁移时，按上方新目录安装 `and-plan`，把调用改为 `$and-plan`。旧副本不会自动改名。保留本地定制并核对新版本后，可在工具中停用旧副本，避免重复匹配。已有仓库克隆可在仓库根目录运行 `git remote set-url origin https://github.com/xl9211/and-skills.git`。
+在仓库根目录使用 Python 3.9 或更高版本。
 
-安装目录包含入口、界面元数据、两份参考资料和 MIT 许可，无需额外运行服务或模型。当前 Skill 版本为 `2.3.0`，采用第 3 版方法论。方案可复用项目已有的启动工具、身份管理和 CI。缺少这些能力时，写明由谁检查、如何人工交接和哪些结果仍待验证。
+```sh
+python3 scripts/sync_methodology.py
+python3 scripts/sync_methodology.py --check
+python3 tests/check_package.py
+```
 
-- 修改选择条件或交付边界时，编辑 `skills/and-plan/SKILL.md`。
-- 修改个性化配置时，编辑 `references/interview.md`。修改开发流程时，编辑 `references/methodology.md`。两者都在 Skill 目录内。
-- 发布前从仓库根目录运行 `python3 tests/check_package.py`，按 [验收场景](tests/scenarios.md) 做一次行为复核。更新入口中的版本及本页版本示例，在通过验证的提交上创建新版本标签。
-- 使用者升级时，先保留本地改动，再通过工具更新或重新安装目标版本。已安装副本不会因本仓库提交而自动同步。
+第一条将权威文件同步到两个包，后两条只检查。改动版本时同步更新权威文件、两个入口和本文安装示例。按[行为场景](tests/scenarios.md)复核，记录候选与证据，区分实际首答、续问和未覆盖项。提交、标签及发布分别按授权操作。
 
 ## 许可
 
