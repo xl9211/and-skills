@@ -1,0 +1,4 @@
+interface:
+  display_name: "and-plan · Agent 原生开发实施方案"
+  short_description: "结合仓库与团队选择，规划人和 Agent 的分工、项目记忆与交付验收"
+  default_prompt: "使用 $and-plan 调研当前项目，集中询问关键选择，然后按 Agent 原生开发方法论输出实施方案，暂不实施。"

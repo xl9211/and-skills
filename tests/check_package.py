@@ -5,7 +5,7 @@ from pathlib import Path
 from shutil import copytree
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "multi-agent-dev-plan"
+NAME = "and-plan"
 SOURCE = ROOT / "skills" / NAME
 EXPECTED = {"SKILL.md", "LICENSE.txt", "agents/openai.yaml", "references/interview.md",
             "references/methodology.md"}
@@ -30,7 +30,10 @@ def check_links(file, root):
 
 
 def main():
-    check_links(ROOT / "README.md", ROOT)
+    readme = ROOT / "README.md"
+    check_links(readme, ROOT)
+    usage = readme.read_text(encoding="utf-8")
+    check(f"${NAME}" in usage, "Missing invocation example")
     check(not any(f.is_symlink() for f in SOURCE.rglob("*")), "Symlink in skill")
     with tempfile.TemporaryDirectory() as tmp:
         package = copytree(SOURCE, Path(tmp) / NAME).resolve()
@@ -52,6 +55,11 @@ def main():
               "Reference missing from entry")
         check("$" + NAME in (package / "agents/openai.yaml").read_text(encoding="utf-8"),
               "Invalid invocation")
+        version = re.search(r'^  version: "([^"]+)"$', header, re.MULTILINE)
+        check(version, "Missing version")
+        for ref in ("main", "v" + version.group(1)):
+            url = f"https://github.com/xl9211/and-skills/tree/{ref}/skills/{NAME}"
+            check(url in usage, f"Missing install URL for {ref}")
         print(f"OK: {NAME} is self-contained ({len(files)} files)")
 
 

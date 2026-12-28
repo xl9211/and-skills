@@ -1,4 +1,0 @@
-interface:
-  display_name: "多 Agent 协同开发方案"
-  short_description: "结合现有仓库与团队偏好，制定多会话并行、QA 验收与记忆管理方案"
-  default_prompt: "使用 $multi-agent-dev-plan 调研当前项目，集中询问影响协作方式的关键选项，然后只交付个性化实施方案。"
