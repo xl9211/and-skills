@@ -1,9 +1,12 @@
 # 发布前行为验收
 
-3.x 专项用例分为[新项目](scenarios/and-init.md)、[已有项目](scenarios/and-upgrade.md)和[共同边界](scenarios/shared.md)。历史结论按各自版本保留。下文保留 2.x 回归题，已有项目改用新入口。
+3.x–4.x 专项用例分为[新项目](scenarios/and-init.md)、[已有项目](scenarios/and-upgrade.md)和[共同边界](scenarios/shared.md)。历史结论按各自版本保留。下文保留 2.x 回归题，已有项目改用新入口。
 
 | 本地验收 | 专项范围 | 场景 |
 |---|---|---|
+| [4.0.0](acceptance-v4.0.0.md) | 按任务定位、工程防错、独立复核、连续迭代与成本 | I21、U24、S100–S111 |
+| [3.9.0](acceptance-v3.9.0.md) | 质量预防、正确与错误对照、按需加载、八类工程任务 | I20、U23、S88–S99 |
+| [3.8.0](acceptance-v3.8.0.md) | 上下文与 QA 接续、工具和证据、三组效率对照 | I19、U22、S78–S87 |
 | [3.7.0](acceptance-v3.7.0.md) | 按需调度、检索与接续、工具复用、独立复核和效率对照 | I18、U20–U21、S70–S77 |
 | [3.6.2](acceptance-v3.6.2.md) | uv 缓存识别与 Docker 路径隔离 | I17、U19、S65–S69 |
 | [3.6.1](acceptance-v3.6.1.md) | 临时工作区与运行资源的生命周期 | I16、U18、S60–S64 |
