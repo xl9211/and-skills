@@ -32,10 +32,10 @@ https://github.com/xl9211/and-skills/tree/main/skills/and-upgrade
 <details>
 <summary>固定版本安装与本地使用</summary>
 
-对应标签发布后，可将上面的主分支地址替换为固定版本地址。以 3.6.0 为例。
+对应标签发布后，可将上面的主分支地址替换为固定版本地址。以 3.6.1 为例。
 
-- `https://github.com/xl9211/and-skills/tree/v3.6.0/skills/and-init`
-- `https://github.com/xl9211/and-skills/tree/v3.6.0/skills/and-upgrade`
+- `https://github.com/xl9211/and-skills/tree/v3.6.1/skills/and-init`
+- `https://github.com/xl9211/and-skills/tree/v3.6.1/skills/and-upgrade`
 
 本地安装时，将 `skills/and-init/` 或 `skills/and-upgrade/` 完整目录交给工具的技能加载器，保留 `references/`。工具不支持 Skill 时，可直接使用[方法论文档](methodology/methodology.md)。
 
@@ -75,11 +75,11 @@ https://github.com/xl9211/and-skills/tree/main/skills/and-upgrade
 只列出必要改动、需要补验的项目、启用与回退步骤。没有差距就直接说明。暂不实施。
 ```
 
-例如，从 3.3.0 升到 3.6.0，可以合并评估三个版本的变化。项目若禁止委派，升级后仍保留人工独立复核。详见[三步升级指南](skills/and-upgrade/references/changes.md)。
+例如，从 3.6.0 升到 3.6.1，重点核对测试、构建和部署是否会长期占用临时工作区。详见[三步升级指南](skills/and-upgrade/references/changes.md)。
 
 ## 维护与验收
 
-两个包当前版本为 `3.6.0`。公共规则统一维护在 [methodology/methodology.md](methodology/methodology.md)。各包独立维护入口、界面元数据、问答和应用指南。
+两个包当前版本为 `3.6.1`。公共规则统一维护在 [methodology/methodology.md](methodology/methodology.md)。各包独立维护入口、界面元数据、问答和应用指南。
 
 发布新版本前，在方法论第 1.6 节追加版本差异，更新两个入口的版本号和 README 安装示例。在仓库根目录使用 Python 3.9 或更高版本执行以下命令。
 
@@ -91,7 +91,7 @@ python3 tests/check_package.py
 
 第一条命令将完整方法论和短版升级指南同步到两个包。后两条检查文件一致性、版本衔接、链接和独立安装包的完整性。
 
-[行为验收场景](tests/scenarios.md) · [3.6.0 本地验收记录](tests/acceptance-v3.6.0.md)
+[行为验收场景](tests/scenarios.md) · [3.6.1 本地验收记录](tests/acceptance-v3.6.1.md)
 
 ## 许可
 
