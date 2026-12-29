@@ -1,13 +1,18 @@
 # AND Skills
 
-**你定目标和授权边界，Agent 负责从需求到交付。**
+**让 AI 开发又快又省。**
 
-AND Skills 是一套 Agent 原生开发方法论（Agent-Native Development）。用 [`$and-init`](skills/and-init/SKILL.md) 规划新项目，用 [`$and-upgrade`](skills/and-upgrade/SKILL.md) 改进已有流程或升级项目中的 AND 版本。
+AND Skills 是一套 Agent 原生开发方法论（Agent-Native Development），目标是在保证质量和安全的前提下，用更少的 Token 更快交付软件。
 
-- **小改动少走流程。** 讨论时只读，独立方案可按授权直接写入主干，开发代码时再隔离工作区。
-- **并行开发不抢写。** 独立任务按需并行，冲突任务排队，每项资源同一时间只有一个写入者。
-- **少花 Token，保留关键验证。** 复用已确认的方案和有效测试结果，按影响补验，保留必测、独立复核和审批。
-- **换会话也能接着做。** 按授权保留关键决策，核实人工已完成的操作，从剩余工作继续。
+你定目标和授权范围。用 [`$and-init`](skills/and-init/SKILL.md) 规划新项目，用 [`$and-upgrade`](skills/and-upgrade/SKILL.md) 改进已有流程或升级项目中的 AND Skills。
+
+## 怎么做到又快又省
+
+- **[按需并发](methodology/methodology.md#roles)，减少等待。** 接口定好后，前后端可以并行开发。改一句文案，主 Agent 自己完成。只有节省的时间值得付出额外的 Token 和协调成本时，才在授权范围内启用多 Agent 协作。
+- **[分层记忆](methodology/methodology.md#memory)，减少重复阅读。** 启用项目记忆后，Agent 先查全局索引和约束，再按任务读取相关领域的决策，必要时追溯原始证据。换个会话也能接着做。
+- **[增量复验](methodology/methodology.md#retest)，减少重复测试。** 修复后重测失败场景、正常对照和受影响的部分，逐项核实后复用其他有效结果。影响不明时完整回归，保留必测项、独立复核和审批。
+
+每次优化都在相同验收标准下比较**从需求到交付的总耗时**和**[所有 Agent 的 Token 总消耗](methodology/methodology.md#cost)**。派工、复验和返工都算在内。
 
 [开发方法论](methodology/methodology.md) · [三阶段交付](methodology/methodology.md#workflow) · [版本差异清单](methodology/methodology.md#changes) · [MIT](LICENSE)
 
@@ -52,7 +57,7 @@ https://github.com/xl9211/and-skills/tree/main/skills/and-upgrade
 ```text
 使用 $and-init 规划一个离线记账 App。首版只需录入支出和查看月度汇总。
 请集中提出影响首版的关键问题，等我回答后给出初始化方案。
-列出首个开发任务、验收样例和后续升级需要保留的项目基线。暂不实施。
+列出首个开发任务和验收样例，说明哪些决定值得记住，后续会话如何按需读取。暂不实施。
 ```
 
 ### 2. 已有项目
@@ -60,9 +65,9 @@ https://github.com/xl9211/and-skills/tree/main/skills/and-upgrade
 已有代码和团队规范时，用 `$and-upgrade` 引入 AND，也可以只解决一个具体问题。
 
 ```text
-使用 $and-upgrade 评估当前项目。前后端分仓开发，经常在联调时才发现接口不一致。
-请保留现有 PR 审批和自动化测试，给出最小调整方案。
-说明接口变更如何协调、如何联合验收，以及试点失败时如何恢复。暂不实施。
+使用 $and-upgrade 评估当前项目。前后端分仓开发，经常互相等待，新会话又反复读取相同文档。
+请找出可以并行的工作、需要先确认的接口，以及可以按需加载的上下文。
+保留现有 PR 审批和必测项，给出最小调整方案，说明如何对比交付耗时和总 Token 消耗。暂不实施。
 ```
 
 ### 3. 在项目中升级 AND Skills
